@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 
 // Vite 配置：产物使用相对路径，方便把 dist 复制到本地或 iPad 通过静态服务器打开。
 export default defineConfig({
-  base: './',
+  base: '/pig-stable-house/',
   server: {
     host: true,
     port: 5173
