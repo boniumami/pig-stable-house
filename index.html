@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>三只小猪盖房子</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- ============ 背景层（CSS + SVG 绘制，不依赖大图） ============ -->
+  <div class="scene-bg" aria-hidden="true">
+    <svg class="scenery" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#bfe9ff" />
+          <stop offset="45%" stop-color="#d8f1ff" />
+          <stop offset="100%" stop-color="#eafbe9" />
+        </linearGradient>
+        <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b8e986" />
+          <stop offset="100%" stop-color="#8ed36a" />
+        </linearGradient>
+        <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff7b0" />
+          <stop offset="70%" stop-color="#ffe680" />
+          <stop offset="100%" stop-color="#ffd84d" />
+        </radialGradient>
+        <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#8fd6ff" />
+          <stop offset="100%" stop-color="#63c1f5" />
+        </linearGradient>
+      </defs>
+
+      <!-- 天空 -->
+      <rect x="0" y="0" width="1000" height="700" fill="url(#skyGrad)" />
+
+      <!-- 太阳 -->
+      <circle cx="120" cy="110" r="58" fill="url(#sunGrad)" opacity="0.95" />
+      <g class="sun-rays" stroke="#ffe680" stroke-width="6" stroke-linecap="round" opacity="0.7">
+        <line x1="120" y1="30" x2="120" y2="12" />
+        <line x1="120" y1="190" x2="120" y2="208" />
+        <line x1="40" y1="110" x2="22" y2="110" />
+        <line x1="200" y1="110" x2="218" y2="110" />
+        <line x1="63" y1="53" x2="50" y2="40" />
+        <line x1="177" y1="167" x2="190" y2="180" />
+        <line x1="63" y1="167" x2="50" y2="180" />
+        <line x1="177" y1="53" x2="190" y2="40" />
+      </g>
+
+      <!-- 云朵组（缓慢漂浮） -->
+      <g class="cloud cloud-a" fill="#ffffff" opacity="0.92">
+        <ellipse cx="360" cy="110" rx="70" ry="34" />
+        <ellipse cx="410" cy="95" rx="52" ry="30" />
+        <ellipse cx="310" cy="98" rx="46" ry="26" />
+      </g>
+      <g class="cloud cloud-b" fill="#ffffff" opacity="0.8">
+        <ellipse cx="720" cy="70" rx="62" ry="30" />
+        <ellipse cx="770" cy="58" rx="44" ry="26" />
+        <ellipse cx="680" cy="60" rx="40" ry="22" />
+      </g>
+
+      <!-- 远山 -->
+      <path d="M0,470 Q150,360 320,470 T680,455 T1000,470 L1000,700 L0,700 Z"
+            fill="#a7e0a0" opacity="0.75" />
+      <path d="M0,520 Q220,420 460,520 T1000,520 L1000,700 L0,700 Z"
+            fill="#93d88c" opacity="0.8" />
+
+      <!-- 远处树丛 -->
+      <g fill="#79c876" opacity="0.85">
+        <circle cx="120" cy="470" r="40" />
+        <circle cx="160" cy="485" r="34" />
+        <circle cx="860" cy="470" r="42" />
+        <circle cx="905" cy="488" r="32" />
+      </g>
+      <g fill="#5fb35f" opacity="0.7">
+        <rect x="112" y="500" width="16" height="34" rx="6" />
+        <rect x="854" y="500" width="16" height="34" rx="6" />
+      </g>
+
+      <!-- 远处小屋 + 炊烟 -->
+      <g opacity="0.85">
+        <rect x="770" y="430" width="60" height="46" rx="8" fill="#f6d9a8" />
+        <path d="M764,432 L800,398 L836,432 Z" fill="#e6a06f" />
+        <rect x="792" y="450" width="16" height="26" rx="3" fill="#c98b5e" />
+      </g>
+      <g class="chimney-smoke" fill="#ffffff" opacity="0.55">
+        <circle class="smoke s1" cx="805" cy="392" r="7" />
+        <circle class="smoke s2" cx="805" cy="392" r="6" />
+        <circle class="smoke s3" cx="805" cy="392" r="5" />
+      </g>
+
+      <!-- 草地 -->
+      <path d="M0,560 Q500,510 1000,560 L1000,700 L0,700 Z" fill="url(#grassGrad)" />
+
+      <!-- 弯弯小河 + 波纹 -->
+      <path d="M-20,625 Q200,600 400,632 T820,628 T1040,650 L1040,700 L-20,700 Z"
+            fill="url(#riverGrad)" opacity="0.9" />
+      <g class="ripples" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.6">
+        <path class="ripple r1" d="M120,660 q20,-8 40,0" />
+        <path class="ripple r2" d="M360,668 q22,-8 44,0" />
+        <path class="ripple r3" d="M620,660 q20,-8 40,0" />
+        <path class="ripple r4" d="M840,672 q22,-8 44,0" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ 游戏主界面 ============ -->
+  <div class="app">
+    <!-- 顶部标题与提示 -->
+    <header class="topbar">
+      <h1 class="title">三只小猪盖房子</h1>
+      <div class="hint-bar">
+        <span id="hintText" class="hint-text"></span>
+        <span id="stageBadge" class="stage-badge"></span>
+      </div>
+    </header>
+
+    <!-- 主体三栏布局 -->
+    <main class="board">
+      <!-- 左：素材区 -->
+      <aside class="panel palette" aria-label="素材区">
+        <h2 class="panel-title">素材区</h2>
+        <p class="panel-sub">把材料拖到草地上的虚线框里</p>
+        <div id="paletteList" class="palette-list"><!-- 由 render.js 渲染 --></div>
+      </aside>
+
+      <!-- 中：搭建区 -->
+      <section class="panel build-wrap" aria-label="搭建区">
+        <div id="buildFrame" class="build-frame">
+          <div id="buildArea" class="build-area">
+            <!-- 网格与两侧提示由 render.js 绘制 -->
+            <div id="gridLayer" class="grid-layer" aria-hidden="true"></div>
+            <!-- 地基 -->
+            <div id="foundation" class="foundation is-hidden" aria-hidden="true"></div>
+            <!-- 材料层 -->
+            <div id="materialLayer" class="material-layer"></div>
+            <!-- 诊断标记层 -->
+            <div id="diagLayer" class="diag-layer" aria-hidden="true"></div>
+            <!-- 挖掘机（第三关） -->
+            <button id="excavator" class="excavator is-hidden" aria-label="点击挖掘机打地基">
+              <img src="/assets/excavator.png" alt="" draggable="false"
+                   onerror="this.style.display='none'" />
+              <span class="excavator-pending" id="excavatorPending"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右：控制区 -->
+      <aside class="panel control" aria-label="控制区">
+        <h2 class="panel-title">控制区</h2>
+        <div class="stage-switch" role="group" aria-label="关卡">
+          <button class="btn btn-ghost stage-btn" data-stage="0">稻草关</button>
+          <button class="btn btn-ghost stage-btn" data-stage="1">木棍关</button>
+          <button class="btn btn-ghost stage-btn" data-stage="2">砖块关</button>
+        </div>
+
+        <button id="testBtn" class="btn btn-primary btn-big">吹气测试</button>
+        <button id="clearBtn" class="btn btn-ghost">清空房子</button>
+        <button id="nextBtn" class="btn btn-ghost">下一关</button>
+
+        <div class="score-box">
+          <div class="score-line">
+            <span>稳定分</span>
+            <strong id="scoreValue">--</strong>
+          </div>
+          <div class="score-detail" id="scoreDetail"></div>
+        </div>
+
+        <div id="scienceTip" class="science-tip">
+          小知识：把底下的柱子铺得更宽、更分散，房子就更不容易倒。
+        </div>
+      </aside>
+    </main>
+
+    <!-- 地面条：小猪 + 大灰狼 -->
+    <footer class="ground-bar">
+      <div id="pig" class="pig is-idle" aria-hidden="true">
+        <img src="/assets/pig.png" alt="" draggable="false"
+             onerror="this.style.display='none'" />
+        <span class="pig-fallback" aria-hidden="true"></span>
+        <span class="pig-carry" id="pigCarry" aria-hidden="true"></span>
+      </div>
+
+      <button id="wolf" class="wolf" aria-label="点击大灰狼进行吹气测试">
+        <img src="/assets/wolf.png" alt="大灰狼（吹气测试员）" draggable="false"
+             onerror="this.style.display='none'" />
+        <span class="wolf-fallback" aria-hidden="true">大灰狼</span>
+        <span class="wolf-puff" aria-hidden="true"></span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- 拖拽鬼影层（跟随手指） -->
+  <div id="dragGhost" class="drag-ghost" aria-hidden="true"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
